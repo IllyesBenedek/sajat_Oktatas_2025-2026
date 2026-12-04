@@ -1,3 +1,5 @@
+
+
 import sqlite3
 
 adatbazis = sqlite3.connect("Wesko.db")
