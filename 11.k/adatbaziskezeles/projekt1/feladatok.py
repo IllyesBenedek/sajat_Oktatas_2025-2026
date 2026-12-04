@@ -28,6 +28,8 @@ szotar = {
     }
 
 
+diakok.append(szotar)
+
 for elem in diakok:
     print(elem["nev"], "-", elem["osztaly"])
 
