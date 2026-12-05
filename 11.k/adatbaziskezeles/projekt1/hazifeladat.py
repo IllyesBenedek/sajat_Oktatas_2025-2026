@@ -17,11 +17,11 @@ CREATE TABLE IF NOT EXISTS students(
 """)
 
 conn.execute("""
-INSERT INTO students(név, osztály, E-mail, jegy)
+INSERT INTO students(nev, osztaly, E-mail, jegy)
 VALUES(?,?,?,?)
 """, ("Zokni Zoltán", "11.A", "zokni.zoltan@than.hu", 5))
 
 conn.execute("""
-INSERT INTO students(név, osztály, E-mail, jegy)
+INSERT INTO students(nev, osztaly, E-mail, jegy)
 VALUES(?,?,?,?)
 """, ("Krumpli Kázmér", "11.B", "krumpli.kazmer@than.hu", 4))
