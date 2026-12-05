@@ -15,3 +15,13 @@ CREATE TABLE IF NOT EXISTS students(
     grade INTEGER NOT NULL
 )
 """)
+
+conn.execute("""
+INSERT INTO students(név, osztály, E-mail, jegy)
+VALUES(?,?,?,?)
+""", ("Zokni Zoltán", "11.A", "zokni.zoltan@than.hu", 5))
+
+conn.execute("""
+INSERT INTO students(név, osztály, E-mail, jegy)
+VALUES(?,?,?,?)
+""", ("Krumpli Kázmér", "11.B", "krumpli.kazmer@than.hu", 4))
