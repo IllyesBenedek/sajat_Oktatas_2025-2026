@@ -3,7 +3,7 @@ import sqlite3
 adatbazis = sqlite3.connect("school.db")
 conn = adatbazis.cursor()
 
-# 1. feladat – Adatbázis és tábla létrehozása
+# 1. feladat
 conn.execute("""
 CREATE TABLE IF NOT EXISTS students(
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -14,7 +14,7 @@ CREATE TABLE IF NOT EXISTS students(
 )
 """)
 
-# 2. feladat – Adatok beszúrása
+# 2. feladat
 conn.execute("""
 INSERT INTO students(name, class, email, grade)
 VALUES(?, ?, ?, ?)
@@ -65,77 +65,77 @@ INSERT INTO students(name, class, email, grade)
 VALUES(?, ?, ?, ?)
 """, ("Palacsinta Panka", "12.B", "palacsinta.panka@than.hu", 5))
 
-# 3. feladat – Osztály módosítása
+# 3. feladat
 conn.execute("""
 UPDATE students
 SET class = ?
 WHERE name = ?
 """, ("12.B", "Krumpli Kázmér"))
 
-# 4. feladat – Jegy módosítása (paraméterezett)
+# 4. feladat
 conn.execute("""
 UPDATE students
 SET grade = ?
 WHERE name = ?
 """, (5, "Krumpli Kázmér"))
 
-# 4.2. feladat – Jegy módosítása
+# 4.2. feladat
 conn.execute("""
 UPDATE students
 SET grade = ?
 WHERE name = ?
 """, (1, "Kolbász Károly"))
 
-# 5. feladat – E-mail-címek módosítása
+# 5. feladat
 conn.execute("""
 UPDATE students
 SET email = ?
 WHERE class = ?
 """, ("Ibisz.tanulo@wesko.hu", "11.C"))
 
-# 6. feladat – Jegyek növelése
+# 6. feladat
 conn.execute("""
 UPDATE students
-SET grade = 5
-WHERE grade = 3
-""")
+SET grade = ?
+WHERE grade = ?
+""", (5, 3))
 
-# 7. feladat – Legalább 4-es jegyek
+# 7. feladat
 conn.execute("""
 SELECT name, class, grade
 FROM students
-WHERE grade >= 4
-""")
+WHERE grade >= ?
+""", (4,))
 print("\n--- 7. feladat (jegy >= 4) ---")
 for sor in conn.fetchall():
     print(sor)
 
-# 8. feladat – Több osztály kiválasztása
+# 8. feladat
 conn.execute("""
 SELECT *
 FROM students
-WHERE class = '11.A' OR class = '11.B'
-""")
+WHERE class = ? OR class = ?
+""", ("11.A", "11.B"))
 print("\n--- 8. feladat (11.A vagy 11.B) ---")
 for sor in conn.fetchall():
     print(sor)
 
-# 9. feladat – Tartomány szerinti szűrés
+# 9. feladat
 conn.execute("""
 SELECT *
 FROM students
-WHERE grade BETWEEN 3 AND 5
-""")
+WHERE grade BETWEEN ? AND ?
+""", (3, 5))
 print("\n--- 9. feladat (jegy 3–5) ---")
 for sor in conn.fetchall():
     print(sor)
 
-# 10. feladat – Több feltétel együttes alkalmazása
+# 10. feladat
 conn.execute("""
 SELECT *
 FROM students
-WHERE class = '11.C' AND grade >= 3
-""")
+WHERE class = ? AND grade >= ?
+""", ("11.C", 3))
 print("\n--- 10. feladat (11.C és jegy >= 3) ---")
 for sor in conn.fetchall():
     print(sor)
