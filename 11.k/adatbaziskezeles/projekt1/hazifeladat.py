@@ -29,7 +29,7 @@ VALUES(?,?,?,?)
 conn.execute("""
 INSERT INTO students(name, class, email, grade)
 VALUES(?,?,?,?)
-""", ("Pacal Pál ", "12.A", "pacal.pal@than.hu", 4))
+""", ("Pacal Pál ", "12.A", "pacal.pal@than.hu", 3))
 
 conn.execute("""
 INSERT INTO students(name, class, email, grade)
@@ -65,3 +65,5 @@ conn.execute("""
 INSERT INTO students(name, class, email, grade)
 VALUES(?,?,?,?)
 """, ("Palacsinta Panka", "12.B", "palacsinta.panka@than.hu", 5))
+
+adatbazis.commit()
