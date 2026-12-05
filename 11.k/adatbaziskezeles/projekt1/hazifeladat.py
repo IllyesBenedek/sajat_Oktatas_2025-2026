@@ -25,3 +25,13 @@ conn.execute("""
 INSERT INTO students(nev, osztaly, E-mail, jegy)
 VALUES(?,?,?,?)
 """, ("Krumpli Kázmér", "11.B", "krumpli.kazmer@than.hu", 4))
+
+conn.execute("""
+INSER INTO students(nev, osztaly, E-mail, jegy)
+VALUES(?,?,?,?)
+""", ("Pacal Pál ", "12.A", "pacal.pal@than.hu", 4))
+
+conn.execute("""
+INSER INTO students(nev, osztaly, E-mail, jegy)
+VALUES(?,?,?,?)
+""", ("Virsli Vilmos", "11.C", "virsli.vilmos@than.hu", 2))
