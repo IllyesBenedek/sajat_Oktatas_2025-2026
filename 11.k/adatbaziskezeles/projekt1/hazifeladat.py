@@ -66,4 +66,48 @@ INSERT INTO students(name, class, email, grade)
 VALUES(?,?,?,?)
 """, ("Palacsinta Panka", "12.B", "palacsinta.panka@than.hu", 5))
 
-adatbazis.commit()
+conn.execute("""UPDATE students
+SET class = "12.B"
+where name = "Krumpli Kázmér"
+""")
+
+conn.execute("""UPDATE students
+SET GRADE = ?
+WHERE name = ?
+""", (5, "Krumpli Kázmér"))
+
+conn.execute("""UPDATE students
+SET GRADE = 1
+WHERE name = "Kolbász Károly"
+""", )
+
+conn.execute(""" UPDATE students
+SET email = "Ibisz.tanulo@wesko.hu"
+WHERE class = "11.C"
+""")
+
+conn.execute(""" UPDATE students
+SET grade = 5
+WHERE grade = 3
+""")
+
+conn.execute(""" UPDATE students
+SELECT name, class, grade FROM students
+WHERE grade >= 4
+""")
+
+conn.execute("""
+SELECT * FROM students
+WHERE class = "11.A" OR class = "11.B"
+""")
+
+conn.execute("""
+SELECT * FROM students
+WHERE grade BETWEEN 3 AND 5
+""")
+
+conn.execute("""
+SELECT *
+FROM students
+WHERE class = "11.C" AND grade >= 3
+""")
